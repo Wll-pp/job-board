@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>招聘信息看板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .search-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .search-box input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .search-box button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .job-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .job-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .job-company {
+            color: #007bff;
+            margin: 5px 0;
+        }
+        .job-info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .job-info span {
+            margin-right: 15px;
+        }
+        .no-result {
+            text-align: center;
+            color: #999;
+            padding: 50px;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>招聘信息看板</h1>
+        
+        <div class="search-box">
+            <form action="/search" method="get">
+                <input type="text" name="q" placeholder="输入职位名称或公司..." value="{{ keyword }}">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+        
+        {% if jobs %}
+            {% for job in jobs %}
+            <div class="job-card">
+                <div class="job-title">{{ job.title }}</div>
+                <div class="job-company">{{ job.company }}</div>
+                <div class="job-info">
+                    <span>{{ job.city }}</span>
+                    <span>{{ job.salary }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-result">
+                <p>暂无职位信息</p>
+                {% if keyword %}
+                <p>没有找到关于 "{{ keyword }}" 的职位</p>
+                {% endif %}
+            </div>
+        {% endif %}
+        
+        {% if keyword %}
+        <div class="back-link">
+            <a href="/">← 返回查看全部职位</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
